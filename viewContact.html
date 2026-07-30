@@ -7,5 +7,25 @@
 </head>
 <body>
     <header>View Contacts</header>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone Number</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for contact in contacts %}
+            <tr>
+                <td>{{ contact['name'] }}</td>
+                <td>{{ contact['email'] }}</td>
+                <td>{{ contact['number'] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
 </body>
 </html>
