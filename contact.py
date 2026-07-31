@@ -7,6 +7,12 @@ app = Flask(__name__)
 def home():
     return render_template('index.html')
 
+
+###################################################
+########### ADD CONTACT #####################################
+###################################################
+
+
 @app.route("/add", methods=["GET", "POST"])
 def addContact():
 
@@ -34,27 +40,37 @@ def addContact():
     return render_template('addContact.html')
 
 
+###################################################
+########### VIEW CONTACT #####################################
+###################################################
 
 
 @app.route("/view", methods=["GET"])
 def viewContact():  
-
+    
     connection = sqlite3.connect('contacts.db')
     cursor = connection.cursor()
 
     cursor.execute("SELECT * FROM contacts")
     contacts_data = cursor.fetchall()
+    print(contacts_data)
 
     connection.close()
-    contacts_data =""
 
     return render_template("viewContact.html", contacts=contacts_data)
 
-
+###################################################
+########### EDIT CONTACT #####################################
+###################################################
 
 @app.route("/edit")
 def editContact():
     return render_template("editContact.html")
+
+
+###################################################
+########### DELETE CONTACT #####################################
+###################################################
 
 @app.route("/delete")
 def deleteContact():
