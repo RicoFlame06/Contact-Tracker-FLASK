@@ -6,6 +6,46 @@
     <title>Document</title>
 </head>
 <body>
+    
     <header>Edit Contact</header>
+
+        <br>
+
+
+    <form action="/edit" method="POST">
+
+        <label for="contact">Chosen Contact:</label><br>
+        <select name="contact" id="contact">
+            <option value="">Choose from database</option>
+
+            {% for row in items %}
+            <!-- row[0] is the 'id' column, row[1] is the 'name' column -->
+            <option value="{{ row[0] }}">{{ row[1] }}</option>
+            {% endfor %}
+            
+        </select>   
+
+        <br>
+
+        <label for="name">Edit Name:</label><br>
+        <input type="text" id="name" name="name">
+        
+        <br>
+
+        <label for="email">Edit Email:</label><br>
+        <input type="text" id="email" name="email">
+
+        <br>
+
+        <label for="number">Edit Phone Number:</label><br>
+        <input type="tel" id="number" name="number">
+
+        <br><br>
+
+        <input type="submit" value="Edit">
+
+    </form>
+
+    
 </body>
 </html>
