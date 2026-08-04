@@ -3,9 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Delete Contact</title>
 </head>
 <body>
-    <header>Delete Contact</header>
+
+    <header>View Contacts</header>
+
+    {% block content %}  
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone Number</th>
+            </tr> 
+        </thead>
+        <tbody>
+
+            {% for contact in contacts %}
+            <tr>
+                <td>{{ contact[0] }} <a href="{{ url_for('deleteContact', contact_id = contact[0]) }}">Delete</a></td>
+                <td>{{ contact[1] }}</td>
+                <td>{{ contact[2] }}</td>
+                <td>{{ contact[3] }}</td>
+
+            </tr>
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+    {% endblock %} 
+
 </body>
 </html>

@@ -4,7 +4,6 @@ import sqlite3
 connection = sqlite3.connect('contacts.db')
 cursor = connection.cursor()
 
-cursor.execute("DROP TABLE IF EXISTS users")
 
 
 command1 = """
@@ -19,7 +18,10 @@ CREATE TABLE IF NOT EXISTS contacts (
 
 cursor.execute("SELECT * FROM contacts")
 contacts = cursor.fetchall()
-print(contacts)
+for contact in contacts:
+    print(contact)
+
+
 
 cursor.execute(command1)
 connection.commit()
