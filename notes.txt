@@ -1,0 +1,7 @@
+Go to edit page
+Display contacts
+User picks what contact they want to edit
+Press edit button
+Edit form displays
+User presses edit
+Table updates
